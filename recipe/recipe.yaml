@@ -39,7 +39,7 @@ requirements:
         - ${{ compiler('c') }}
         - ${{ compiler('cxx') }}
     - ${{ stdlib('c') }}
-    - mojo-compiler >=1.0.0,<1.1
+    - mojo-compiler ==${{ mojo_version }}
     - cmake
     - git
     - pkg-config
@@ -47,7 +47,7 @@ requirements:
     - if: unix
       then: make
   host:
-    - mojo-compiler >=1.0.0,<1.1
+    - mojo-compiler ==${{ mojo_version }}
     - libcurl >=7.87
     - if: osx
       then:
@@ -59,7 +59,8 @@ requirements:
         - libxkbcommon
         - wayland
   run:
-    - mojo-compiler >=1.0.0,<1.1
+    # Precompiled Mojo modules require the compiler build that produced them.
+    - ${{ pin_compatible('mojo-compiler', exact=true) }}
 
 tests:
   - package_contents:

@@ -21,5 +21,5 @@ build-example = { cmd = "mojo build -I src -Xlinker -Lbuild -Xlinker -lmojotracy
 ] }
 
 [dependencies]
-mojo = ">=1.0.0,<1.1"
+mojo = "==1.2.0"
 rattler-build = ">=0.72.2,<0.73"

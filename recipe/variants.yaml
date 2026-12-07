@@ -1,3 +1,8 @@
+mojo_version:
+  - "1.0.0"
+  - "1.1.0"
+  - "1.2.0"
+
 # Build against an old C standard library so the package loads on older
 # systems (e.g. HPC clusters with glibc 2.34). Without an explicit sysroot the
 # Linux build picks up the CI host's glibc headers and links against
