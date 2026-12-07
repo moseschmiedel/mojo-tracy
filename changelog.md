@@ -6,6 +6,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/2.0.0/),
 
 ## [Unreleased]
 
+### Changed
+
+- Updated the Tracy client, profiler, and capture utility to `v0.15.0`.
+
 ## [1.3.0] - 2026-10-20
 
 ### Added

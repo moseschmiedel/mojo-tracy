@@ -13,14 +13,14 @@ Mojo bindings for the [Tracy](https://github.com/wolfpld/tracy) profiler.
 - Frame marks, including named frames
 - Numeric plots (`Float64` and `Int64`)
 - Thread names and profiler connection checks
-- CMake build that fetches Tracy `v0.14.1`
+- CMake build that fetches Tracy `v0.15.0`
 - Optional Tracy profiler build target
 - Optional headless Tracy capture target
 
 ## Requirements
 
 - [Pixi](https://pixi.sh/) for the provided development tasks
-- CMake and a C++17 compiler
+- CMake and a C++17 compiler for the native shim
 - Mojo `>=1.0.0`
 
 ## Quick start
@@ -39,7 +39,9 @@ pixi run example
 
 The example waits up to five seconds for a Tracy profiler connection, emits zones/messages/plots for a short loop, and then exits.
 
-To build the Tracy profiler from the fetched Tracy sources:
+To build the Tracy profiler from the fetched Tracy sources, use CMake 3.25
+or later, a C++20 compiler, and Python 3. Tracy downloads its pinned Pandoc
+version if needed.
 
 ```bash
 pixi run build-profiler
@@ -53,9 +55,8 @@ To build Tracy's headless capture utility instead:
 pixi run build-capture
 ```
 
-`tracy-capture` waits for an instrumented application, writes a `.tracy` trace
-file, and can be used without the graphical profiler. For example, start the
-capture utility before running your application:
+`tracy-capture` writes a `.tracy` trace without the graphical profiler. Run
+the capture utility while the example is waiting for a connection:
 
 ```bash
 build-capture/_deps/tracy-build/capture/tracy-capture -o trace.tracy -s 5
@@ -101,8 +102,8 @@ When `mojo-tracy` is installed as a Pixi dependency, the Tracy UI is installed i
 pixi run tracy-profiler
 ```
 
-The headless capture utility is installed alongside it. Start it before the
-instrumented application, then open the saved trace in the profiler:
+The headless capture utility is installed alongside it. Start it while the
+instrumented application is running, then open the saved trace in the profiler:
 
 ```bash
 pixi run tracy-capture -o trace.tracy -s 5
