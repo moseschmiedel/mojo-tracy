@@ -58,6 +58,7 @@ requirements:
         - libegl-devel
         - libxkbcommon
         - wayland
+        - wayland-protocols
   run:
     # Precompiled Mojo modules require the compiler build that produced them.
     - ${{ pin_compatible('mojo-compiler', exact=true) }}

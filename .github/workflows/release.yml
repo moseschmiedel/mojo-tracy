@@ -24,7 +24,7 @@ jobs:
         include:
           - os: ubuntu-latest
             target-platform: linux-64
-          - os: macos-14
+          - os: macos-15
             target-platform: osx-arm64
 
     steps:
