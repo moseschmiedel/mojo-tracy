@@ -21,8 +21,9 @@ def main() raises:
 EOF
 
 mojo run \
-    -Xlinker -L"lib" \
+    -Xlinker -L"${PREFIX}/lib" \
     -Xlinker -lmojotracy \
+    -DTRACY_ENABLED \
     smoke.mojo
 
 profiler_usage="$(tracy-profiler --help)"

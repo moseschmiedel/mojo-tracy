@@ -21,7 +21,9 @@ Mojo bindings for the [Tracy](https://github.com/wolfpld/tracy) profiler.
 
 - [Pixi](https://pixi.sh/) for the provided development tasks
 - CMake and a C++17 compiler for the native shim
-- Mojo `>=1.0.0`
+- Mojo `1.0.0`, `1.1.0`, or `1.2.0` for stable builds. The default Pixi
+  environment uses `1.2.0`. Source builds also support the
+  `1.3.0.dev2026120405` nightly.
 
 ## Quick start
 
@@ -68,9 +70,13 @@ Add `mojo-tracy` to your project's `pixi.toml` dependencies alongside Mojo:
 
 ```toml
 [dependencies]
-mojo = ">=1.0.0,<1.1"
+mojo = ">=1.0.0,<=1.2.0"
 mojo-tracy = ">=1.0.0,<2"
 ```
+
+The conda build produces a package for each supported stable compiler.
+Each package pins its `mojo-compiler` build so Pixi can select a compatible
+`tracy.mojoc` for your environment.
 
 Then import the Mojo module as usual:
 
@@ -93,6 +99,7 @@ If your linker does not automatically search the Pixi environment library direct
 pixi run mojo run \
   -Xlinker -L"$CONDA_PREFIX/lib" \
   -Xlinker -lmojotracy \
+  -DTRACY_ENABLED \
   main.mojo
 ```
 
@@ -119,13 +126,23 @@ mojo run \
   -I src \
   -Xlinker -Lbuild \
   -Xlinker -lmojotracy \
+  -DTRACY_ENABLED \
   examples/basic.mojo
 ```
 
 On macOS, make sure the dynamic loader can find `libmojotracy`, for example:
 
 ```bash
-DYLD_LIBRARY_PATH=build mojo run -I src -Xlinker -Lbuild -Xlinker -lmojotracy examples/basic.mojo
+DYLD_LIBRARY_PATH=build mojo run -I src -Xlinker -Lbuild -Xlinker -lmojotracy -DTRACY_ENABLED examples/basic.mojo
+```
+
+To build a local conda package for the supported nightly, use its channel
+and override the recipe's Mojo version:
+
+```bash
+pixi run rattler-build build --recipe recipe/recipe.yaml --output-dir build/conda \
+  --channel https://conda.modular.com/max-nightly --channel conda-forge \
+  --variant mojo_version=1.3.0.dev2026120405
 ```
 
 ## Example
