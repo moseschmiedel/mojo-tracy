@@ -6,9 +6,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/2.0.0/),
 
 ## [Unreleased]
 
+## [2.0.0] - 2026-12-07
+
 ### Changed
 
 - Updated the Tracy client, profiler, and capture utility to `v0.15.0`.
+  Use the 0.15.0 profiler or capture utility to connect to the updated client.
 - Build separate conda packages for Mojo `1.0.0`, `1.1.0`, and `1.2.0`.
   Each package pins the compiler build used to precompile `tracy.mojoc`.
   The recipe also supports local builds for Mojo `1.3.0.dev2026120405`.

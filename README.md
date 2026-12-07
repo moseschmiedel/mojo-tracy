@@ -71,7 +71,7 @@ Add `mojo-tracy` to your project's `pixi.toml` dependencies alongside Mojo:
 ```toml
 [dependencies]
 mojo = ">=1.0.0,<=1.2.0"
-mojo-tracy = ">=1.0.0,<2"
+mojo-tracy = ">=2.0.0,<3"
 ```
 
 The conda build produces a package for each supported stable compiler.
