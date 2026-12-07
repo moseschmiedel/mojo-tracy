@@ -43,10 +43,12 @@ requirements:
     - cmake
     - git
     - pkg-config
+    - python
     - if: unix
       then: make
   host:
     - mojo-compiler >=1.0.0,<1.1
+    - libcurl >=7.87
     - if: osx
       then:
         - clang <23
