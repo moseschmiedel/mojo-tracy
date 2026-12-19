@@ -6,6 +6,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/2.0.0/),
 
 ## [Unreleased]
 
+## [2.1.0] - 2026-12-19
+
 ### Added
 
 - Build a conda package for Mojo `1.3.0`, pinned to that compiler build like
@@ -20,6 +22,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/2.0.0/),
   `tracy.mojoc` for its compiler and depends on `mojo-tracy-native`.
   Installing `mojo-tracy` still provides the library and tools, and adding a
   Mojo compiler no longer rebuilds Tracy.
+- The conda build and the `build-native`, `build-profiler`, and
+  `build-capture` tasks compile in parallel.
 
 ### Fixed
 
