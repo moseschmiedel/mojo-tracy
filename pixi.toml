@@ -6,9 +6,9 @@ platforms = ["osx-arm64", "linux-64"]
 version = "2.0.0"
 
 [tasks]
-build-native = "cmake -S . -B build -DCMAKE_BUILD_TYPE=Release && cmake --build build --config Release"
-build-profiler = "cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DMOJO_TRACY_BUILD_PROFILER=ON && cmake --build build --config Release --target tracy-profiler"
-build-capture = "cmake -S . -B build-capture -DCMAKE_BUILD_TYPE=Release -DMOJO_TRACY_BUILD_CAPTURE=ON && cmake --build build-capture --config Release --target tracy-capture"
+build-native = "cmake -S . -B build -DCMAKE_BUILD_TYPE=Release && cmake --build build --config Release --parallel $(getconf _NPROCESSORS_ONLN)"
+build-profiler = "cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DMOJO_TRACY_BUILD_PROFILER=ON && cmake --build build --config Release --parallel $(getconf _NPROCESSORS_ONLN) --target tracy-profiler"
+build-capture = "cmake -S . -B build-capture -DCMAKE_BUILD_TYPE=Release -DMOJO_TRACY_BUILD_CAPTURE=ON && cmake --build build-capture --config Release --parallel $(getconf _NPROCESSORS_ONLN) --target tracy-capture"
 package = "rattler-build build --recipe recipe/recipe.yaml --output-dir build/conda -c https://conda.modular.com/max -c conda-forge"
 example = { cmd = "DYLD_LIBRARY_PATH=build mojo run -I src -Xlinker -Lbuild -Xlinker -lmojotracy -DTRACY_ENABLED examples/basic.mojo", depends-on = [
   "build-native",

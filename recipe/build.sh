@@ -1,6 +1,9 @@
 #!/usr/bin/env bash
 set -euxo pipefail
 
+# CMake's Makefile generator builds one file at a time unless told otherwise.
+jobs="${CPU_COUNT:-$(getconf _NPROCESSORS_ONLN)}"
+
 # Configure and build libmojotracy and the Tracy profiler using CMake
 if [[ "${target_platform}" == osx-* ]]; then
     # The conda Clang package installs a versioned LTO plugin in lib/, while
@@ -25,8 +28,8 @@ cmake ${CMAKE_ARGS} \
       -DCMAKE_BUILD_TYPE=Release \
       -DMOJO_TRACY_BUILD_PROFILER=ON \
       -DCMAKE_INSTALL_PREFIX=${PREFIX}
-cmake --build build --config Release --target install
-cmake --build build --config Release --target tracy-profiler
+cmake --build build --config Release --parallel "${jobs}" --target install
+cmake --build build --config Release --parallel "${jobs}" --target tracy-profiler
 
 mkdir -p "${PREFIX}/bin"
 install -m 755 build/_deps/tracy-build/profiler/tracy-profiler "${PREFIX}/bin/tracy-profiler"
@@ -41,7 +44,7 @@ cmake ${CMAKE_ARGS} \
       -DMOJO_TRACY_BUILD_CAPTURE=ON \
       "-DFETCHCONTENT_SOURCE_DIR_TRACY=${SRC_DIR}/build/_deps/tracy-src" \
       "-DCMAKE_INSTALL_PREFIX=${PREFIX}"
-cmake --build build-capture --config Release --target tracy-capture
+cmake --build build-capture --config Release --parallel "${jobs}" --target tracy-capture
 install -m 755 build-capture/_deps/tracy-build/capture/tracy-capture "${PREFIX}/bin/tracy-capture"
 
 # Precompile the Tracy Mojo module
