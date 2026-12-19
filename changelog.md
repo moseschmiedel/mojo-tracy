@@ -12,6 +12,20 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/2.0.0/),
   the existing `1.0.0`–`1.2.0` packages. The default Pixi environment now uses
   Mojo `1.3.0`.
 
+### Changed
+
+- Split the conda recipe into two outputs. The new `mojo-tracy-native`
+  package holds `libmojotracy`, `tracy-profiler`, and `tracy-capture` and is
+  built once per platform; `mojo-tracy` now holds only the precompiled
+  `tracy.mojoc` for its compiler and depends on `mojo-tracy-native`.
+  Installing `mojo-tracy` still provides the library and tools, and adding a
+  Mojo compiler no longer rebuilds Tracy.
+
+### Fixed
+
+- The Mojo `1.0.0`–`1.2.0` packages no longer ship the compiler's
+  `share/max/firstActivation` marker file.
+
 ## [2.0.0] - 2026-12-07
 
 ### Changed

@@ -25,9 +25,3 @@ mojo run \
     -Xlinker -lmojotracy \
     -DTRACY_ENABLED \
     smoke.mojo
-
-profiler_usage="$(tracy-profiler --help)"
-grep -Fq "Usage:" <<<"${profiler_usage}"
-
-capture_usage="$(tracy-capture 2>&1 || true)"
-grep -Fq "Usage: capture" <<<"${capture_usage}"

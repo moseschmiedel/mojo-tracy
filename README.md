@@ -73,9 +73,11 @@ mojo = ">=1.0.0,<=1.3.0"
 mojo-tracy = ">=2.0.0,<3"
 ```
 
-The conda build produces a package for each supported stable compiler.
-Each package pins its `mojo-compiler` build so Pixi can select a compatible
-`tracy.mojoc` for your environment.
+The conda build produces a `mojo-tracy` package for each supported stable
+compiler. Each package pins its `mojo-compiler` build so Pixi can select a
+compatible `tracy.mojoc` for your environment. The native `mojotracy` library,
+`tracy-profiler`, and `tracy-capture` come from the compiler-independent
+`mojo-tracy-native` package, which `mojo-tracy` installs automatically.
 
 Then import the Mojo module as usual:
 

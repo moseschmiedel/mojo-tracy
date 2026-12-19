@@ -2,8 +2,8 @@ context:
   name: mojo-tracy
   version: "2.0.0"
 
-package:
-  name: ${{ name }}
+recipe:
+  name: ${{ name }}-split
   version: ${{ version }}
 
 source:
@@ -25,55 +25,6 @@ source:
 build:
   number: 0
 
-requirements:
-  build:
-    - if: osx
-      then:
-        # Pin below Clang 23: newer conda-forge Clang/libc++ builds report
-        # __cpp_lib_atomic_ref as defined without actually declaring
-        # std::atomic_ref for our deployment target, breaking Tracy's
-        # vendored PPQSort dependency (see changelog).
-        - ${{ compiler('c') }} <23
-        - ${{ compiler('cxx') }} <23
-      else:
-        - ${{ compiler('c') }}
-        - ${{ compiler('cxx') }}
-    - ${{ stdlib('c') }}
-    - mojo-compiler ==${{ mojo_version }}
-    - cmake
-    - git
-    - pkg-config
-    - python
-    - if: unix
-      then: make
-  host:
-    - mojo-compiler ==${{ mojo_version }}
-    - libcurl >=7.87
-    - if: osx
-      then:
-        - clang <23
-    - if: linux
-      then:
-        - dbus
-        - libegl-devel
-        - libxkbcommon
-        - wayland
-        - wayland-protocols
-  run:
-    # Precompiled Mojo modules require the compiler build that produced them.
-    - ${{ pin_compatible('mojo-compiler', exact=true) }}
-
-tests:
-  - package_contents:
-      files:
-        - bin/tracy-profiler
-        - bin/tracy-capture
-        - lib/mojo/tracy.mojoc
-      lib:
-        - mojotracy
-  - script:
-      file: smoke_test.sh
-
 about:
   summary: Mojo bindings for the Tracy profiler
   description: Mojo bindings and native shim for Tracy CPU zones, messages, frames, plots, thread names, and connection status.
@@ -84,3 +35,75 @@ extra:
   maintainers:
     - moseschmiedel
   project_name: mojo-tracy
+
+outputs:
+  # The native shim and Tracy tools do not depend on the Mojo compiler, so
+  # this output does not use mojo_version and is built once per platform.
+  - package:
+      name: ${{ name }}-native
+    build:
+      script: build_native.sh
+    requirements:
+      build:
+        - if: osx
+          then:
+            # Pin below Clang 23: newer conda-forge Clang/libc++ builds report
+            # __cpp_lib_atomic_ref as defined without actually declaring
+            # std::atomic_ref for our deployment target, breaking Tracy's
+            # vendored PPQSort dependency (see changelog).
+            - ${{ compiler('c') }} <23
+            - ${{ compiler('cxx') }} <23
+          else:
+            - ${{ compiler('c') }}
+            - ${{ compiler('cxx') }}
+        - ${{ stdlib('c') }}
+        - cmake
+        - git
+        - pkg-config
+        - python
+        - if: unix
+          then: make
+      host:
+        - libcurl >=7.87
+        - if: osx
+          then:
+            - clang <23
+        - if: linux
+          then:
+            - dbus
+            - libegl-devel
+            - libxkbcommon
+            - wayland
+            - wayland-protocols
+    tests:
+      - package_contents:
+          files:
+            - bin/tracy-profiler
+            - bin/tracy-capture
+          lib:
+            - mojotracy
+      - script:
+          file: tools_test.sh
+    about:
+      summary: Native Tracy shim and Tracy profiler tools for mojo-tracy
+
+  # One package per Mojo compiler (recipe/variants.yaml).
+  - package:
+      name: ${{ name }}
+    build:
+      script: build_mojo.sh
+    requirements:
+      build:
+        - mojo-compiler ==${{ mojo_version }}
+      host:
+        - mojo-compiler ==${{ mojo_version }}
+      run:
+        # Precompiled Mojo modules require the compiler build that produced them.
+        - ${{ pin_compatible('mojo-compiler', exact=true) }}
+        - ${{ pin_subpackage(name ~ '-native', exact=true) }}
+    tests:
+      - package_contents:
+          files:
+            - lib/mojo/tracy.mojoc
+      - script:
+          file: smoke_test.sh

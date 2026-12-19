@@ -80,14 +80,17 @@ If package metadata changes, keep these files consistent:
 - `changelog.md`
 - `README.md` if user-facing behavior changes
 
-The conda package is expected to include:
+The recipe has two outputs:
 
-- `libmojotracy`
-- precompiled `lib/mojo/tracy.mojoc`
-- `bin/tracy-profiler`
-- `bin/tracy-capture`
+- `mojo-tracy-native` (built once per platform, `recipe/build_native.sh`):
+  `libmojotracy`, `bin/tracy-profiler`, `bin/tracy-capture`
+- `mojo-tracy` (one per `mojo_version` in `recipe/variants.yaml`,
+  `recipe/build_mojo.sh`): precompiled `lib/mojo/tracy.mojoc`, depending
+  exactly on its `mojo-compiler` and on `mojo-tracy-native`
 
-The package smoke test in `recipe/smoke_test.sh` should remain minimal and should verify import, linking, zones, messages, and frame marks.
+Keep `mojo_version` out of the native output so it is not rebuilt per compiler.
+
+The package smoke test in `recipe/smoke_test.sh` should remain minimal and should verify import, linking, zones, messages, and frame marks. `recipe/tools_test.sh` checks that the Tracy tools start.
 
 ## Documentation guidelines
 

@@ -47,5 +47,3 @@ cmake ${CMAKE_ARGS} \
 cmake --build build-capture --config Release --parallel "${jobs}" --target tracy-capture
 install -m 755 build-capture/_deps/tracy-build/capture/tracy-capture "${PREFIX}/bin/tracy-capture"
 
-# Precompile the Tracy Mojo module
-mojo precompile src/tracy -o ${PREFIX}/lib/mojo/tracy.mojoc
