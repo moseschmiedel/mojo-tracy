@@ -6,6 +6,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/2.0.0/),
 
 ## [Unreleased]
 
+### Added
+
+- Build a conda package for Mojo `1.3.0`, pinned to that compiler build like
+  the existing `1.0.0`–`1.2.0` packages. The default Pixi environment now uses
+  Mojo `1.3.0`.
+
 ## [2.0.0] - 2026-12-07
 
 ### Changed
