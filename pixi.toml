@@ -3,7 +3,7 @@ authors = ["Mose Schmiedel <mose@schmiednet.de>"]
 channels = ["https://conda.modular.com/max", "conda-forge"]
 name = "mojo-tracy"
 platforms = ["osx-arm64", "linux-64"]
-version = "2.1.0"
+version = "2.1.1"
 
 [tasks]
 build-native = "cmake -S . -B build -DCMAKE_BUILD_TYPE=Release && cmake --build build --config Release --parallel $(getconf _NPROCESSORS_ONLN)"

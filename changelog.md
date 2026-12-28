@@ -6,6 +6,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/2.0.0/),
 
 ## [Unreleased]
 
+## [2.1.1] - 2026-12-28
+
 ### Added
 
 - The release workflow also publishes `mojo-tracy` and `mojo-tracy-native` to
