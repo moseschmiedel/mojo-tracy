@@ -57,3 +57,24 @@ jobs:
             echo "No packages found under output/"
             exit 1
           fi
+
+      - name: Publish to prefix.dev/mojo-forge
+        shell: bash
+        run: |
+          set -euo pipefail
+          shopt -s nullglob
+
+          # mojo-tracy depends on mojo-tracy-native, so upload the native
+          # package first. Both names must be claimed for this workflow.
+          native=(output/${{ matrix.target-platform }}/mojo-tracy-native-*.conda)
+          mojo=(output/${{ matrix.target-platform }}/mojo-tracy-[0-9]*.conda)
+
+          if [ "${#native[@]}" -eq 0 ] || [ "${#mojo[@]}" -eq 0 ]; then
+            echo "Expected mojo-tracy-native and mojo-tracy packages under output/"
+            exit 1
+          fi
+
+          for package in "${native[@]}" "${mojo[@]}"; do
+            echo "Uploading ${package}"
+            rattler-build upload prefix --channel mojo-forge --skip-existing --generate-attestation "${package}"
+          done

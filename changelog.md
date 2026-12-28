@@ -6,6 +6,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/2.0.0/),
 
 ## [Unreleased]
 
+### Added
+
+- The release workflow also publishes `mojo-tracy` and `mojo-tracy-native` to
+  the [Mojo Forge](https://prefix.dev/channels/mojo-forge) channel with
+  Sigstore attestations.
+
 ## [2.1.0] - 2026-12-19
 
 ### Added
