@@ -65,12 +65,21 @@ build-capture/_deps/tracy-build/capture/tracy-capture -o trace.tracy -s 5
 
 ## Using mojo-tracy in your own project
 
-Add `mojo-tracy` to your project's `pixi.toml` dependencies alongside Mojo:
+`mojo-tracy` is published to the [Mojo Forge](https://prefix.dev/channels/mojo-forge)
+channel. Add the channel and the package to your project's `pixi.toml`
+alongside Mojo:
 
 ```toml
+[workspace]
+channels = [
+  "https://conda.modular.com/max",
+  "https://prefix.dev/mojo-forge",
+  "conda-forge",
+]
+
 [dependencies]
 mojo = ">=1.0.0,<=1.3.0"
-mojo-tracy = ">=2.0.0,<3"
+mojo-tracy = ">=2.1.0,<3"
 ```
 
 The conda build produces a `mojo-tracy` package for each supported stable
