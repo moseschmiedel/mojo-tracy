@@ -12,6 +12,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/2.0.0/),
   the [Mojo Forge](https://prefix.dev/channels/mojo-forge) channel with
   Sigstore attestations.
 
+### Fixed
+
+- `tracy-profiler` from the osx-arm64 package starts again when installed next
+  to Mojo. It was linked against OpenSSL 4 without declaring the dependency,
+  while Mojo's Python installs OpenSSL 3.
+
 ## [2.1.0] - 2026-12-19
 
 ### Added

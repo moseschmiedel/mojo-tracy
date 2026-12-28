@@ -68,6 +68,9 @@ outputs:
         - if: osx
           then:
             - clang <23
+            # Tracy's bundled libcurl links the profiler against the host
+            # OpenSSL. Mojo's Python requires OpenSSL 3, so build against it.
+            - openssl 3.*
         - if: linux
           then:
             - dbus
